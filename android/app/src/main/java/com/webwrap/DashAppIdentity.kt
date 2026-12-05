@@ -85,8 +85,7 @@ object DashAppIdentity {
     val customName = (p.getString(KEY_APP_NAME, "") ?: "").trim()
     val effectiveName = customName.ifBlank { defaultAppName(appCtx) }
     val customBitmap = loadStoredIconBitmap(appCtx)
-    val effectiveBitmap =
-        customBitmap ?: BitmapFactory.decodeResource(activity.resources, R.mipmap.ic_launcher)
+    val effectiveBitmap = customBitmap ?: loadDefaultLauncherBitmap(appCtx)
 
     activity.runOnUiThread {
       try {
@@ -246,9 +245,7 @@ object DashAppIdentity {
       return false
     }
     val status = getStatus(appCtx)
-    val bitmap =
-        loadStoredIconBitmap(appCtx)
-            ?: BitmapFactory.decodeResource(appCtx.resources, R.mipmap.ic_launcher)
+    val bitmap = loadStoredIconBitmap(appCtx) ?: loadDefaultLauncherBitmap(appCtx)
     val shortcut = buildShortcutInfo(appCtx, status.appName, bitmap)
     return shortcutManager.requestPinShortcut(shortcut, null)
   }
@@ -304,6 +301,21 @@ object DashAppIdentity {
       builder.setIcon(Icon.createWithResource(context, R.mipmap.ic_launcher))
     }
     return builder.build()
+  }
+
+  private fun loadDefaultLauncherBitmap(context: Context): Bitmap? {
+    BitmapFactory.decodeResource(context.resources, R.mipmap.ic_launcher)?.let { return it }
+    return try {
+      val drawable = context.getDrawable(R.mipmap.ic_launcher) ?: return null
+      val bmp = Bitmap.createBitmap(TARGET_ICON_SIZE, TARGET_ICON_SIZE, Bitmap.Config.ARGB_8888)
+      val canvas = Canvas(bmp)
+      drawable.setBounds(0, 0, TARGET_ICON_SIZE, TARGET_ICON_SIZE)
+      drawable.draw(canvas)
+      bmp
+    } catch (error: Exception) {
+      Log.w(TAG, "loadDefaultLauncherBitmap failed", error)
+      null
+    }
   }
 
   private fun loadStoredIconBitmap(context: Context): Bitmap? {

@@ -1,6 +1,6 @@
 # WebWrap
 
-[![Release Android APK](https://github.com/QuixPos-com/webwrapapp/actions/workflows/release-apk.yml/badge.svg)](https://github.com/QuixPos-com/webwrapapp/actions/workflows/release-apk.yml)
+[![Release Android APK](https://github.com/QuixPos-com/webwrapapp/actions/workflows/release-apk.yml/badge.svg)](https://github.com/QuixPos-com/webwrapapp/actions/workflows/release-apk.yml) [![Attestations](https://img.shields.io/badge/Attestations-SLSA_Provenance-2ea44f?logo=github)](https://github.com/QuixPos-com/webwrapapp/attestations)
 
 **[Download Latest APK (`arm64-v8a`)](https://github.com/QuixPos-com/webwrapapp/releases/latest/download/webwrapapp-arm64-v8a-release.apk)** · [All Releases](https://github.com/QuixPos-com/webwrapapp/releases/latest)
 

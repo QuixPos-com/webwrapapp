@@ -13,6 +13,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -151,6 +153,12 @@ jobs:
           name: webwrap-release-apks
           path: release-apks/*.apk
           if-no-files-found: error
+
+      - name: Attest APK build provenance
+        if: github.event_name != 'pull_request'
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: release-apks/*.apk
 
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
